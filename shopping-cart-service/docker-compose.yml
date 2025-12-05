@@ -1,0 +1,38 @@
+services:
+  postgres-db:
+    image: postgres:18-alpine3.23
+    container_name: postgres-db
+    ports:
+      - "5433:5432"
+
+    environment:
+      POSTGRES_DB: shopping-cart
+      POSTGRES_USER: shopping-cart
+      POSTGRES_PASSWORD: shopping-cart
+    healthcheck:
+      test: [ 'CMD', 'pg_isready', "-q", "-d", "shopping-cart", "-U", "shopping-cart" ]
+      interval: 5s
+      retries: 5
+      start_period: 5s
+      timeout: 5s
+    volumes:
+      - postgres-data:/var/lib/postgresql
+
+  postgres-db-test:
+    image: postgres:18-alpine3.23
+    container_name: postgres-db_test
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_DB: shopping-cart-test
+      POSTGRES_USER: shopping-cart
+      POSTGRES_PASSWORD: shopping-cart
+    healthcheck:
+      test: [ 'CMD', 'pg_isready', "-q", "-d", "shopping-cart-test", "-U", "shopping-cart" ]
+      interval: 5s
+      retries: 5
+      start_period: 5s
+      timeout: 5s
+
+volumes:
+  postgres-data:
